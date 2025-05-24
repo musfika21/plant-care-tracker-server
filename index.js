@@ -46,7 +46,7 @@ async function run() {
       res.send(result)
     })
 
-    // 
+    // my added plants in the database
     app.get('/myPlants', async(req, res) =>{
       // const userEmail = req.query.email;
       const query = {userEmail: req.query.email}
