@@ -35,6 +35,26 @@ async function run() {
 
     })
 
+    // get plants by specific user
+    app.get('/allPlants', async(req, res) =>{
+      const careLevel = req.query.careLevel;    
+      let query = {}    
+      if(careLevel){
+        query.careLevel = careLevel
+      }
+      const result  = await plantCollection.find(query).toArray();
+      res.send(result)
+    })
+
+    // 
+    app.get('/myPlants', async(req, res) =>{
+      // const userEmail = req.query.email;
+      const query = {userEmail: req.query.email}
+      const result  = await plantCollection.find(query).toArray();
+      res.send(result)
+
+    })
+
     // single plant details get 
     app.get('/plants/:id', async(req, res) =>{
       const id = req.params.id;
@@ -61,20 +81,19 @@ async function run() {
       const updatedDoc = {
         $set: updatedPlant
       }
-
-      // Delete plants data from the database
-      app.delete('/plants/:id', async(req, res) =>{
-        const id  = req.params.id;
-        const query = {_id: new ObjectId(id)};
-        const result = await plantCollection.deleteOne(query);
-        res.send(result);
-      })
       
       const result = await plantCollection.updateOne(filter, updatedDoc, options);
       res.send(result);
 
     })
 
+     // Delete plants data from the database
+      app.delete('/plants/:id', async(req, res) =>{
+        const id  = req.params.id;
+        const query = {_id: new ObjectId(id)};
+        const result = await plantCollection.deleteOne(query);
+        res.send(result);
+      })
 
     await client.db("admin").command({ ping: 1 });
     console.log("Pinged your deployment. You successfully connected to MongoDB!");
