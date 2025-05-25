@@ -28,4 +28,6 @@ This is the backend server for the **Plant Tracker App**, built using **Node.js*
 
 ## 📁 API Endpoints
 
-### Root Endpoint
+## 🌐 Live Website
+
+[Visit the Live Plant Tracker App](https://plant-care-tracker-musfika21.netlify.app/)
