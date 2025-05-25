@@ -1,10 +1,11 @@
+require('dotenv').config();
 const express = require('express');
 const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
-require('dotenv').config();
 const cors = require('cors');
 const app = express();
 const port = process.env.PORT | 3000;
 
+// middlewares
 app.use(cors());
 app.use(express.json());
 
@@ -23,7 +24,7 @@ const client = new MongoClient(uri, {
 
 async function run() {
   try {
-    await client.connect();
+    // await client.connect();
 
     // Data Collections in database
     const plantCollection = client.db('plantDB').collection('plants');
@@ -95,7 +96,7 @@ async function run() {
         res.send(result);
       })
 
-    await client.db("admin").command({ ping: 1 });
+    // await client.db("admin").command({ ping: 1 });
     console.log("Pinged your deployment. You successfully connected to MongoDB!");
   } finally {
     
